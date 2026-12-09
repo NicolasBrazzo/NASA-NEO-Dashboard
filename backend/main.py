@@ -30,3 +30,9 @@ app.add_middleware(
 )
 
 app.include_router(neo.router, prefix="/neo")
+
+
+# Health check: conferma che il server è attivo, senza chiamare l'API NASA
+@app.get("/health")
+def health():
+    return {"status": "ok"}
